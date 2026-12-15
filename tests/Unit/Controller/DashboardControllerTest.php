@@ -41,7 +41,7 @@ final class DashboardControllerTest extends TestCase
             ->willReturn($stream);
 
         $engine = $this->createMock(SubscriptionEngine::class);
-        $engine->method('subscriptions')->willReturn($subscriptions);
+        $engine->expects($this->once())->method('subscriptions')->willReturn($subscriptions);
 
         $twig = $this->createMock(Environment::class);
         $twig->expects($this->once())
@@ -89,11 +89,11 @@ final class DashboardControllerTest extends TestCase
     public function testEveryStatusIsReportedWhenNothingIsRegistered(): void
     {
         $store = $this->createMock(Store::class);
-        $store->method('count')->willReturn(0);
-        $store->method('load')->willReturn(new ArrayStream([]));
+        $store->expects($this->once())->method('count')->willReturn(0);
+        $store->expects($this->once())->method('load')->willReturn(new ArrayStream([]));
 
         $engine = $this->createMock(SubscriptionEngine::class);
-        $engine->method('subscriptions')->willReturn([]);
+        $engine->expects($this->once())->method('subscriptions')->willReturn([]);
 
         $expectedStatuses = [];
         foreach (Status::cases() as $status) {
