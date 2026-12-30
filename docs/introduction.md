@@ -1,4 +1,4 @@
-# Introduction
+# Event Sourcing Dashboard Bundle for Symfony
 
 The Event-Sourcing Dashboard Bundle provides a web dashboard for applications built on
 [patchlevel/event-sourcing](https://github.com/patchlevel/event-sourcing) and the
